@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: apigateway
+
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+      routes:
+
+        - id: auth-service
+          uri: http://authenticationservice:8081
+          predicates:
+            - Path=/auth/**
+
+        - id: order-service
+          uri: http://orderservice:8082
+          predicates:
+            - Path=/orders/**
+
+        - id: payment-service
+          uri: http://paymentservice:8083
+          predicates:
+            - Path=/payment/**
+
+jwt:
+  secret: {DB_SECRET}
